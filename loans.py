@@ -35,14 +35,11 @@ def calculate_fine(due_on, returned_on):
 
 
 def can_borrow(active_loans):
-    """Return True if a member who already holds active_loans books may borrow one more."""
-    return active_loans <= MAX_ACTIVE_LOANS
-
+    return active_loans < MAX_ACTIVE_LOANS
 
 def is_overdue(due_on, returned_on, today):
-    """Return True if the book is not yet returned and today is after the due date."""
     if returned_on is None:
-        return date.fromisoformat(today) > due_on
+        return date.fromisoformat(today) > date.fromisoformat(due_on)
     return False
 
 
@@ -56,5 +53,6 @@ def member_summary(loans, today):
             active += 1
         if is_overdue(loan["due_on"], loan["returned_on"], today):
             overdue += 1
-        total_fine += loan["fines"]
+        total_fine += loan["fine"]
     return {"active_loans": active, "overdue_loans": overdue, "total_fine": total_fine}
+
